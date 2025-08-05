@@ -1,0 +1,29 @@
+<div class="container mt-4">
+  <h4 class="mb-4">Watch list</h4>
+
+  <div class="d-flex flex-column align-items-center gap-3">
+    <div class="card mb-3 shadow-sm border" style="max-width: 540px; width: 100%;" *ngFor="let movie of movies">
+      <div class="row g-0">
+        <div class="col-md-4">
+          <img [src]="movie.image" class="img-fluid rounded-start" alt="{{ movie.title }}">
+        </div>
+        <div class="col-md-8">
+          <div class="card-body p-2">
+            <h5 class="card-title mb-0">{{ movie.title }}</h5>
+            <small class="text-muted">{{ movie.date }}</small>
+            <div class="mt-1 d-flex align-items-center">
+              <ng-container *ngFor="let star of starsArray(); let i = index">
+                <i class="{{ i < movie.rating ? 'fas' : 'far' }} fa-star text-warning me-1"></i>
+              </ng-container>
+              <span class="ms-2">{{ movie.votes }}</span>
+              <i class="fas fa-heart float-end text-warning ms-auto"></i>
+            </div>
+            <p class="card-text mt-2" style="font-size: 0.9rem;">
+              {{ movie.description }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
